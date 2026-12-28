@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>사랑에 반칙이 있나요?</title><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin">
+<style>body{margin:0;min-height:100svh;display:grid;place-items:center;background:#07110f;color:#dfe5df;font:16px/1.6 "Noto Sans KR","Apple SD Gothic Neo",sans-serif;word-break:keep-all}
+form{width:min(320px,86vw)}h1{font:800 28px/1.35 "Nanum Myeongjo",serif;color:#f6e3bd;margin:0 0 24px}label{display:block;margin-bottom:8px}
+input,button{width:100%;box-sizing:border-box;min-height:50px;font:inherit;border-radius:4px}input{background:#0f1d19;color:#fff;border:1px solid #5c7268;padding:0 14px;font-size:18px}
+button{margin-top:12px;border:0;background:#f0b35a;color:#1b1204;font-weight:700;cursor:pointer}button:disabled{opacity:.6}:focus-visible{outline:3px solid #fff;outline-offset:2px}p{min-height:1.6em;color:#ffb4a0;margin:12px 0 0}</style>
+<link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@800&family=Noto+Sans+KR:wght@400;700&display=swap"></head>
+<body><form id="f"><h1>사랑에 반칙이<br>있나요?</h1><label for="p">암호</label><input id="p" type="password" inputmode="numeric" autocomplete="current-password" autocapitalize="none" required><button id="b">열기</button><p id="m" role="alert"></p></form>
+<script>
+// 내용은 암호로 잠긴 page.bin 안에만 있다(AES-GCM, PBKDF2). 이 파일에는 암호가 없다.
+const N=600000,K='sabanyo-pw',$=i=>document.getElementById(i);
+async function open_(pw){const r=await fetch('page.bin',{cache:'no-cache'});if(!r.ok)throw Error('net');const d=new Uint8Array(await r.arrayBuffer());
+const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+const a=await crypto.subtle.deriveKey({name:'PBKDF2',salt:d.slice(0,16),iterations:N,hash:'SHA-256'},k,{name:'AES-GCM',length:256},false,['decrypt']);
+let t;try{t=await crypto.subtle.decrypt({name:'AES-GCM',iv:d.slice(16,28)},a,d.slice(28))}catch(e){throw Error('pw')}
+try{localStorage.setItem(K,pw)}catch(e){}
+document.open();document.write(new TextDecoder().decode(t));document.close()}
+async function go(pw,auto){$('b').disabled=true;$('m').textContent='';try{await open_(pw)}catch(e){$('b').disabled=false;if(e.message=='pw'){try{localStorage.removeItem(K)}catch(_){}if(!auto){$('m').textContent='암호가 맞지 않습니다. 다시 입력해 주세요.';$('p').select()}}else $('m').textContent='불러오지 못했습니다. 인터넷 연결을 확인하고 다시 눌러 주세요.'}}
+$('f').onsubmit=e=>{e.preventDefault();go($('p').value.trim())};
+let s;try{s=localStorage.getItem(K)}catch(e){}if(s)go(s,true);
+</script></body></html>
