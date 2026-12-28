@@ -28,6 +28,7 @@ main{padding-bottom:28px}
 @media(max-width:345px){.rec .l a{padding:0 10px}.rec .pic img{width:84px;right:10px}.rec .tx{max-width:66%}}
 @media(min-width:700px){.g{grid-template-columns:1fr 1fr}.c{height:clamp(220px,min(calc((100svh - 150px)/2),27vw),400px)}}
 .soon{display:inline-block;font-size:14px;font-weight:600;letter-spacing:0;line-height:1;white-space:nowrap;background:#ffc861;color:#1b1204;padding:6px 8px;border-radius:5px;vertical-align:.22em}
+.beta{background:#b8431a;color:#fff}
 .love .tx{max-width:calc(100% - 10px)}
 /* 메뉴 */
 dialog{border:0;padding:0;margin:0 0 0 auto;width:min(380px,100vw);max-width:none;height:100dvh;max-height:none;background:#fff;color:#182026}
