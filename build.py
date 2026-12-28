@@ -1,18 +1,12 @@
 import sys
-HOUSE='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15.5 16 5l12 10.5M7 13.5V27h18V13.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 27v-8h6v8" fill="#0058a3"/></svg>'
 def page(title,desc,body,css,noindex=False):
     return f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">{'<meta name="robots" content="noindex">' if noindex else f'<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="https://safehouse21.github.io/img/redsand.jpg"><meta property="og:url" content="https://safehouse21.github.io/">'}
 <link rel="icon" href="/icon.svg" type="image/svg+xml"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">{css}</head><body>
-<header><a class="logo" href="/">{HOUSE}스튜디오 세이프하우스</a>
-<button class="bt" id="mo" type="button" aria-label="메뉴 열기" aria-haspopup="dialog"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 7h20M3 13h20M3 19h20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></header>
-<dialog id="mn" aria-label="메뉴"><div class="mt">메뉴<button class="bt" id="mc" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="m5 5 16 16M21 5 5 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
-<nav class="m"><a href="/">첫 화면</a><h3>영상</h3><a href="/love/">사랑에 반칙이 있나요?</a><h3>게임</h3><a href="https://redsand.recordish.com/">Red Sand</a><h3>앱</h3>
-<a href="https://recordish.com/">Recordish 메모중독</a></nav></dialog>
+<script src="/header.js"></script>
 <main>{body}</main>
-<script>{{const m=document.getElementById('mn');document.getElementById('mo').onclick=()=>m.showModal();document.getElementById('mc').onclick=()=>m.close();m.onclick=e=>{{if(e.target==m||e.target.closest('a'))m.close()}}}}</script>
 </body></html>'''
 SOON=' <small class="soon">Coming soon</small>'
 BETA=' <small class="soon beta">BETA</small>'
