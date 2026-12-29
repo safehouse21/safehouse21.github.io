@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__memory__memory_list",
+      "mcp__memory__memory_read",
+      "mcp__claude-code-remote__list_sessions",
+      "mcp__claude-code-remote__list_events",
+      "mcp__claude-code-remote__get_event",
+      "mcp__claude-code-remote__get_session",
+      "mcp__claude-code-remote__get_environment",
+      "mcp__claude-code-remote__list_environments",
+      "mcp__claude-code-remote__list_triggers",
+      "mcp__claude-code-remote__get_trigger",
+      "mcp__claude-code-remote__list_repos",
+      "mcp__claude-code-remote__list_computer_folders",
+      "mcp__claude-code-remote__read_documentation",
+      "ListSkills",
+      "ListPlugins"
+    ]
+  }
+}
