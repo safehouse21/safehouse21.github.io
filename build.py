@@ -14,5 +14,5 @@ def card(k,dark,n,p,l):
     a=''.join(f'<a href="{u}" aria-label="{n} {t}">{t}</a>' for t,u in l)
     return f'<section class="c {k}{" dark" if dark else ""}"><div class="pic"><img src="img/{k}.jpg" alt=""></div><div class="tx"><h2>{n}{SOON if k=="love" else BETA if k in ("redsand","normandy") else ""}</h2><p>{p}</p><div class="l">{a}</div></div></section>'
 home='<div class="g">'+card('love',1,'사랑에 반칙이 있나요?','영상, 36초 드라마',[('회차 보기','/love/')])+card('redsand',1,'Red Sand','게임, 화성에 혼자 남은 20일',[('게임 시작','https://redsand.recordish.com/')])+card('normandy',1,'Normandy D-Day','게임, 1944년 노르망디 상륙작전',[('게임 시작','https://normandy.recordish.com/')])+card('rec',0,'Recordish 메모중독','앱, 나만 보거나 공개하는 메모',[('웹에서 열기','https://recordish.com/')])+'</div>'
-open('index.html','w').write(page('스튜디오 세이프하우스','게임, 앱, 영상을 만드는 스튜디오 세이프하우스',home,'<link rel="stylesheet" href="/site.css?v=6">'))
+open('index.html','w').write(page('스튜디오 세이프하우스','게임, 앱, 영상을 만드는 스튜디오 세이프하우스',home,'<link rel="stylesheet" href="/site.css?v=7">'))
 if len(sys.argv)>1: exec(open(sys.argv[1]).read())

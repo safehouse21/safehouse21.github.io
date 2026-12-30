@@ -31,6 +31,12 @@ main{padding-bottom:28px}
 .beta{background:#b8431a;color:#fff}
 .normandy .pic img{object-position:70% 50%}.normandy .pic::after{background:linear-gradient(90deg,#1d211ccc,#1d211c99 42%,#1d211c26 70%,#0000)}.normandy .tx{max-width:calc(100% - 10px)}
 .love .tx{max-width:calc(100% - 10px)}
+@media(min-width:700px) and (max-width:1099px){.g .rec{grid-column:1;grid-row:2}}
+/* PC: 사반요를 두 칸으로 크게, 그 아래 게임 두 개, 맨 아래 앱 */
+@media(min-width:1100px){.g .love,.g .rec{grid-column:1/-1;grid-row:auto}
+.g .love{height:clamp(320px,calc((100svh - 130px)*.56),600px)}.g .redsand,.g .normandy{height:clamp(220px,calc((100svh - 130px)*.42),400px)}.g .rec{height:260px}
+.g .love h2{font-size:44px}.g .love p{font-size:20px}
+.g .love .pic img{transform:none;object-position:50% 50%}.g .love .pic::after{background:linear-gradient(90deg,#0b1a17e6,#0b1a1780 45%,#0000 80%)}}
 /* 메뉴 */
 dialog{border:0;padding:0;margin:0 0 0 auto;width:min(380px,100vw);max-width:none;height:100dvh;max-height:none;background:#fff;color:#182026}
 dialog::backdrop{background:#0b1a1780}
@@ -40,7 +46,7 @@ dialog::backdrop{background:#0b1a1780}
 @media(prefers-reduced-motion:no-preference){dialog[open]{animation:in .22s ease-out}@keyframes in{from{transform:translateX(40px);opacity:0}}}
 /* 회차 목록 */
 .t{font-size:clamp(25px,3.6vw,40px);font-weight:600;letter-spacing:-.035em;line-height:1.25;margin:clamp(6px,2vw,24px) 0 2px}.sub{color:#5c6670;margin-bottom:20px}
-main .e1{height:clamp(200px,34vw,400px);margin-bottom:8px}@media(min-width:700px){.g .rec{grid-column:1;grid-row:2}.e1 .pic img{transform:none;object-position:50% 54%}.e1 .pic::after{background:linear-gradient(90deg,#0b1a17e6,#0b1a1780 45%,#0000 80%)}}
+main .e1{height:clamp(200px,34vw,400px);margin-bottom:8px}@media(min-width:700px){.e1 .pic img{transform:none;object-position:50% 54%}.e1 .pic::after{background:linear-gradient(90deg,#0b1a17e6,#0b1a1780 45%,#0000 80%)}}
 .ep{list-style:none;padding:0;display:grid;grid-template-columns:1fr;column-gap:40px}
 .ep li{display:flex;align-items:center;gap:16px;min-height:66px;border-bottom:1px solid #e3e7ea;font-size:19px;font-weight:500;letter-spacing:-.02em}
 .ep b{width:26px;font-size:22px;font-weight:600;color:#7a4a1c}.ep span{margin-left:auto;font-size:15px;font-weight:400;color:#5c6670;letter-spacing:0}
