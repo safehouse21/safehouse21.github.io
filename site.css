@@ -33,10 +33,13 @@ main{padding-bottom:28px}
 .love .tx{max-width:calc(100% - 10px)}
 .books{background:#e9ab5c}.books .pic img{position:absolute;top:22px;right:14px;width:88px;height:auto;box-shadow:0 5px 14px #2a16004d}.books .pic img:nth-child(1){right:62px;z-index:3}.books .pic img:nth-child(2){right:38px;z-index:2}
 @media(max-width:345px){.books .pic img{width:70px;top:36px;right:8px}.books .pic img:nth-child(1){right:36px}.books .pic img:nth-child(2){right:22px}}
+.princess{background:#14214f}.princess .pic img{position:absolute;right:-6px;bottom:0;width:auto;height:100%;-webkit-mask:linear-gradient(90deg,#0000,#000 26% 80%,#0000);mask:linear-gradient(90deg,#0000,#000 26% 80%,#0000)}.princess .tx{max-width:70%}
+@media(max-width:345px){.princess .pic img{right:-58px}}
 /* 태블릿과 PC: 사반요를 두 칸으로 크게, 그 아래 게임 두 개, 맨 아래 앱 */
-@media(min-width:700px){.g .love,.g .rec,.g .books{grid-column:1/-1;grid-row:auto}
-.g .love{height:clamp(300px,min(calc((100svh - 130px)*.56),46vw),600px)}.g .redsand,.g .normandy{height:clamp(220px,min(calc((100svh - 130px)*.42),30vw),400px)}.g .rec,.g .books{height:clamp(220px,24vw,260px)}
+@media(min-width:700px){.g .love,.g .rec,.g .princess,.g .books{grid-column:1/-1;grid-row:auto}
+.g .love{height:clamp(300px,min(calc((100svh - 130px)*.56),46vw),600px)}.g .redsand,.g .normandy{height:clamp(220px,min(calc((100svh - 130px)*.42),30vw),400px)}.g .rec,.g .princess,.g .books{height:clamp(220px,24vw,260px)}
 .books .pic img{top:22px;bottom:22px;width:auto;height:calc(100% - 44px);right:clamp(14px,5%,64px);aspect-ratio:2/3}.books .pic img:nth-child(1){right:calc(clamp(14px,5%,64px) + 2*(clamp(220px,24vw,260px) - 44px)*2/3 + 36px)}.books .pic img:nth-child(2){right:calc(clamp(14px,5%,64px) + (clamp(220px,24vw,260px) - 44px)*2/3 + 18px)}
+.princess .pic img{right:clamp(0px,3vw,40px)}
 .g .love h2{font-size:clamp(30px,4vw,44px)}.g .love p{font-size:clamp(16px,1.9vw,20px)}
 .g .love .pic img{transform:none;object-position:50% 50%}.g .love .pic::after{background:linear-gradient(90deg,#0b1a17e6,#0b1a1780 45%,#0000 80%)}}
 /* 메뉴 */

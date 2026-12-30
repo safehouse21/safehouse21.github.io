@@ -6,7 +6,7 @@ document.currentScript.insertAdjacentHTML('afterend', `
 <button class="bt" id="mo" type="button" aria-label="메뉴 열기" aria-haspopup="dialog"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M3 7h20M3 13h20M3 19h20" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></header>
 <dialog id="mn" aria-label="메뉴"><div class="mt">메뉴<button class="bt" id="mc" type="button" aria-label="메뉴 닫기"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="m5 5 16 16M21 5 5 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button></div>
 <nav class="m"><a href="/">첫 화면</a><h3>영상</h3><a href="/love/">사랑에 반칙이 있나요?</a><h3>게임</h3><a href="https://redsand.recordish.com/">Red Sand</a><a href="https://normandy.recordish.com/">Normandy D-Day</a><h3>앱</h3>
-<a href="https://recordish.com/">Recordish 메모중독</a></nav></dialog>`);
+<a href="https://recordish.com/">Recordish 메모중독</a><a href="https://princess.recordish.com/">Talk with Princess</a></nav></dialog>`);
 {
   const menu = document.getElementById('mn');
   document.getElementById('mo').onclick = () => menu.showModal();
