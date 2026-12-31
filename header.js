@@ -13,3 +13,5 @@ document.currentScript.insertAdjacentHTML('afterend', `
   document.getElementById('mc').onclick = () => menu.close();
   menu.onclick = e => { if (e.target == menu || e.target.closest('a')) menu.close(); };
 }
+// 방문 수 집계(관리자 화면은 세지 않는다). 주소와 들어온 곳만 보내고 쿠키는 쓰지 않는다.
+if(location.hostname==='safehouse21.github.io'&&!location.pathname.startsWith('/admin'))try{fetch('https://stats.recordish.com/hit',{method:'POST',body:JSON.stringify({p:location.pathname,r:document.referrer}),keepalive:true}).catch(()=>{})}catch(e){}

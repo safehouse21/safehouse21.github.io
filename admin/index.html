@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>방문 통계 | 스튜디오 세이프하우스</title><meta name="robots" content="noindex">
+<link rel="icon" href="/icon.svg?v=3" type="image/svg+xml"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap"><link rel="stylesheet" href="/site.css?v=9">
+<style>
+main{max-width:860px}
+h1{font-size:clamp(24px,3.4vw,34px);font-weight:600;letter-spacing:-.03em;margin:8px 0 4px}
+.sub{color:#5b6670;margin-bottom:24px}
+#f{max-width:340px;margin-top:28px}#f label{display:block;margin-bottom:8px;font-weight:500}
+#f input,#f button,.out{min-height:50px;border-radius:8px;font:inherit}
+#f input{width:100%;border:1px solid #9aa5ad;padding:0 14px;font-size:17px}
+#f button{width:100%;margin-top:12px;border:0;background:#182026;color:#fff;font-weight:600;cursor:pointer}
+#f button:disabled{opacity:.6}#m{min-height:1.5em;margin-top:10px;color:#b3261e}
+.k{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:28px}
+.k div{background:#f3f5f6;border-radius:14px;padding:16px 18px}
+.k b{display:block;font-size:clamp(26px,5vw,36px);font-weight:600;letter-spacing:-.02em;line-height:1.2;font-variant-numeric:tabular-nums}
+.k span{color:#5b6670;font-size:14px}.k small{display:block;color:#5b6670;font-size:14px}
+h2{font-size:19px;font-weight:600;margin:0 0 12px}
+section{margin-bottom:32px}
+.ch{display:flex;align-items:flex-end;gap:3px;height:150px;border-bottom:1px solid #cfd6db}
+.ch i{flex:1;background:#2f7de1;border-radius:3px 3px 0 0;min-height:1px}.ch i.z{background:#cfd6db}
+.ax{display:flex;justify-content:space-between;color:#5b6670;font-size:13px;margin-top:6px}
+ol{list-style:none;padding:0}
+li{position:relative;display:flex;justify-content:space-between;gap:12px;padding:10px 12px;border-radius:8px;overflow:hidden}
+li u{position:absolute;inset:0 auto 0 0;background:#e6effb;z-index:0}li span,li b{position:relative;overflow-wrap:anywhere}
+li b{font-weight:600;font-variant-numeric:tabular-nums;flex:none}
+.no{color:#5b6670}.out{border:1px solid #9aa5ad;background:#fff;padding:0 18px;cursor:pointer}
+@media(min-width:700px){.k{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<script src="/header.js"></script>
+<main>
+<h1>방문 통계</h1><p class="sub" id="s">관리자만 볼 수 있습니다.</p>
+<form id="f"><label for="p">관리자 암호</label><input id="p" type="password" autocomplete="current-password" autocapitalize="none" required><button id="b">열기</button><p id="m" role="alert"></p></form>
+<div id="v" hidden>
+<div class="k" id="k"></div>
+<section><h2>최근 30일 조회 수</h2><div class="ch" id="c" role="img"></div><div class="ax" id="x"></div></section>
+<section><h2>많이 본 페이지 <small class="no">(30일)</small></h2><ol id="pg"></ol></section>
+<section><h2>들어온 곳 <small class="no">(30일)</small></h2><ol id="rf"></ol></section>
+<button class="out" id="o" type="button">암호 지우고 나가기</button>
+</div>
+</main>
+<script>
+// 수치는 stats.recordish.com 에서 암호로 불러온다. 이 파일에는 암호도 수치도 없다.
+const K='safehouse-admin',$=i=>document.getElementById(i),n=x=>x.toLocaleString('ko-KR');
+const NAME={'/':'첫 화면','/love/':'사랑에 반칙이 있나요? 회차 목록','/love/cast/':'사랑에 반칙이 있나요? 캐릭터 소개'};
+function rows(el,list,key,empty){el.textContent='';if(!list.length){el.innerHTML='<li class="no">'+empty+'</li>';return}
+const mx=list[0].n;for(const r of list){const li=document.createElement('li'),u=document.createElement('u'),s=document.createElement('span'),b=document.createElement('b');
+u.style.width=Math.max(2,r.n/mx*100)+'%';s.textContent=key==='path'?(NAME[r.path]?NAME[r.path]+' ('+r.path+')':r.path):r.host;b.textContent=n(r.n);li.append(u,s,b);el.append(li)}}
+function show(d){const t=d.days[29],w=d.days.slice(-7),sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
+$('k').innerHTML=[['오늘 조회',t.views,'방문자 '+n(t.visitors)+'명'],['최근 7일',sum(w,'views'),'하루 평균 '+n(Math.round(sum(w,'views')/7))],['최근 30일',sum(d.days,'views'),'하루 평균 '+n(Math.round(sum(d.days,'views')/30))],['전체 누적',d.total,d.first?d.first+'부터':'아직 기록 없음']]
+.map(x=>'<div><span>'+x[0]+'</span><b>'+n(x[1])+'</b><small>'+x[2]+'</small></div>').join('');
+const mx=Math.max(1,...d.days.map(x=>x.views));$('c').textContent='';
+for(const x of d.days){const i=document.createElement('i');i.style.height=(x.views/mx*100)+'%';if(!x.views)i.className='z';i.title=x.day+' 조회 '+n(x.views)+', 방문자 '+n(x.visitors);$('c').append(i)}
+$('c').setAttribute('aria-label','최근 30일 하루 조회 수, 가장 많은 날 '+n(mx)+'회');
+$('x').innerHTML='<span>'+d.days[0].day.slice(5).replace('-','.')+'</span><span>가장 많은 날 '+n(mx)+'회</span><span>오늘</span>';
+rows($('pg'),d.pages,'path','아직 기록이 없습니다.');rows($('rf'),d.refs,'host','아직 다른 사이트에서 들어온 기록이 없습니다.');
+$('s').textContent='한국 시간 기준, 방문자는 하루 단위로 셉니다.';$('f').hidden=true;$('v').hidden=false}
+async function load(pw,quiet){$('b').disabled=true;$('m').textContent='';
+try{const r=await fetch('https://stats.recordish.com/stats',{headers:{Authorization:'Bearer '+pw},cache:'no-store'});
+if(r.status===401){try{localStorage.removeItem(K)}catch(e){}if(!quiet)$('m').textContent='암호가 맞지 않습니다.';return}
+if(!r.ok)throw 0;show(await r.json());try{localStorage.setItem(K,pw)}catch(e){}}
+catch(e){$('m').textContent='수치를 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.'}finally{$('b').disabled=false}}
+$('f').onsubmit=e=>{e.preventDefault();load($('p').value.trim())};
+$('o').onclick=()=>{try{localStorage.removeItem(K)}catch(e){}location.reload()};
+let s;try{s=localStorage.getItem(K)}catch(e){}if(s)load(s,true);
+</script>
+</body></html>
