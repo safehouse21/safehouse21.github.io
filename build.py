@@ -18,5 +18,10 @@ def card(k,dark,n,p,l):
 # 지금은 첫 페이지에서 뺐다. 다시 넣으려면 home의 '</div>' 앞에 +BOOKS
 BOOKS='<section class="c books"><div class="pic"><img src="img/book-all.jpg" alt=""><img src="img/book-battle.jpg" alt=""><img src="img/book-love.jpg" alt=""></div><div class="tx"><h2>Safehouse Books</h2><p>책, 노르망디 이야기 세 권</p><div class="l"><a href="https://books.recordish.com/?v=4" aria-label="Safehouse Books 책 읽기">책 읽기</a></div></div></section>'
 home='<div class="g">'+card('love',1,'사랑에 반칙이 있나요?','영상, 36초 드라마',[('회차 보기','/love/')])+card('taiwan',1,'타이완','영상, 바다를 건너는 이름',[('회차 보기','/taiwan/')])+card('redsand',1,'Red Sand','게임, 화성에 혼자 남은 20일',[('게임 시작','https://redsand.recordish.com/')])+card('normandy',1,'Normandy D-Day','게임, 1944년 노르망디 상륙작전',[('게임 시작','https://normandy.recordish.com/')])+card('rec',0,'Recordish 메모중독','앱, 나만 보거나 공개하는 메모',[('웹에서 열기','https://recordish.com/')])+card('princess',1,'Talk with Princess','앱, 공주와 나누는 대화',[('대화하기','https://princess.recordish.com/')])+'</div>'
-open('index.html','w').write(page('STUDIO SAFEHOUSE','게임, 앱, 영상을 만드는 STUDIO SAFEHOUSE',home,'<link rel="stylesheet" href="/site.css?v=11">'))
+open('index.html','w').write(page('STUDIO SAFEHOUSE','게임, 앱, 영상을 만드는 STUDIO SAFEHOUSE',home,'<link rel="stylesheet" href="/site.css?v=12">'))
+# 스튜디오 소개
+about="""<h1 class="t">STUDIO SAFEHOUSE</h1><p class="sub">스튜디오 소개</p><figure class="ab"><img src="/img/about.jpg" width="1536" height="864" alt="바다가 보이는 언덕 위, 문이 열린 집에서 따뜻한 불빛이 새어 나온다"></figure><div class="abt"><p class="big">이야기를 만드는 스튜디오입니다.</p><p>드라마와 게임, 앱을 만듭니다. 잠깐 들러도 마음에 오래 남는 이야기를 전하고 싶습니다.</p><p>문은 늘 열려 있습니다. 편하게 둘러보세요.</p></div>"""
+import os
+os.makedirs('about',exist_ok=True)
+open('about/index.html','w').write(page('스튜디오 소개 | STUDIO SAFEHOUSE','드라마와 게임, 앱을 만드는 STUDIO SAFEHOUSE를 소개합니다',about,'<link rel="stylesheet" href="/site.css?v=12">').replace('/img/redsand.jpg','/img/about.jpg').replace('content="https://safehouse21.github.io/"','content="https://safehouse21.github.io/about/"'))
 if len(sys.argv)>1: exec(open(sys.argv[1]).read())

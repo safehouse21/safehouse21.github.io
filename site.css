@@ -61,3 +61,7 @@ main .e1{height:clamp(200px,34vw,400px);margin-bottom:8px}@media(min-width:700px
 .ep li{display:flex;align-items:center;gap:16px;min-height:66px;border-bottom:1px solid #e3e7ea;font-size:19px;font-weight:500;letter-spacing:-.02em}
 .ep b{width:26px;font-size:22px;font-weight:600;color:#7a4a1c}.ep span{margin-left:auto;font-size:15px;font-weight:400;color:#5c6670;letter-spacing:0}
 @media(min-width:700px){.ep{grid-template-columns:1fr 1fr}}
+/* 스튜디오 소개 */
+.ab{margin:0 0 24px}.ab img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:88% 50%;border-radius:14px}
+.abt{max-width:640px;font-size:clamp(17px,1.5vw,19px);line-height:1.75;word-break:keep-all}.abt p+p{margin-top:10px}.abt .big{font-size:clamp(22px,2.6vw,30px);font-weight:600;letter-spacing:-.03em;line-height:1.4}
+@media(min-width:700px){.ab img{aspect-ratio:2/1;max-height:66svh}}
