@@ -1,5 +1,6 @@
 // 모든 페이지가 함께 쓰는 상단(로고, 스튜디오 이름, 메뉴). 여기만 고치면 암호로 잠긴 페이지까지 모두 바뀐다.
 // 쓰는 법: <body> 바로 다음에 <script src="/header.js"></script>, <head>에 /site.css
+// 이 파일을 고치면 build.py와 admin의 header.js?v= 숫자를 올린다. 안 올리면 방문자에게 10분쯤 예전 상단이 보인다.
 // 공개되는 파일이라 잠긴 페이지의 내용이나 암호는 넣지 않는다.
 document.currentScript.insertAdjacentHTML('afterend', `
 <header><a class="logo" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 15.5 16 5l12 10.5M7 13.5V27h18V13.5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 27v-8h6v8" fill="#e59a1f"/></svg>STUDIO SAFEHOUSE</a>
