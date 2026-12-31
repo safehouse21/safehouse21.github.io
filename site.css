@@ -5,7 +5,7 @@ a,button{font:inherit;color:inherit}img{display:block}
 :focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
 header,main{width:100%;max-width:1320px;margin:0 auto;padding:0 clamp(14px,3vw,40px)}
 header{height:clamp(66px,9vw,92px);display:flex;align-items:center;justify-content:space-between}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:clamp(19px,2.2vw,25px);font-weight:600;letter-spacing:-.03em;min-height:44px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:clamp(19px,2.2vw,25px);font-weight:600;letter-spacing:.01em;min-height:44px}
 .logo svg{width:1.55em;height:1.55em;flex:none}
 .bt{width:48px;height:48px;margin-right:-12px;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:8px}
 .bt svg{width:26px;height:26px}
@@ -45,6 +45,8 @@ main{padding-bottom:28px}
 /* 타이완: 사반요와 같은 크기 */
 .taiwan{background:#0a1c20}.taiwan .tx{max-width:calc(100% - 10px)}.taiwan .pic img{object-position:50% 30%;transform:translateX(24%)}.taiwan .pic::after{background:linear-gradient(90deg,#0a1c20 26%,#0a1c20b3 44%,#0a1c2033 62%,#0000 80%)}
 @media(min-width:700px){.g .taiwan{grid-column:1/-1;height:clamp(300px,min(calc((100svh - 130px)*.56),46vw),600px)}.g .taiwan h2{font-size:clamp(30px,4vw,44px)}.g .taiwan p{font-size:clamp(16px,1.9vw,20px)}.taiwan .pic img{transform:none;object-position:50% 22%}.taiwan .pic::after{background:linear-gradient(90deg,#0a1c20f0,#0a1c2099 38%,#0000 70%)}}
+/* 한글 제목 밑 영어 제목 */
+.c p.en,.g .c p.en{font-size:clamp(13px,1.3vw,17px);margin:1px 0 0;opacity:.78}
 /* 메뉴 */
 dialog{border:0;padding:0;margin:0 0 0 auto;width:min(380px,100vw);max-width:none;height:100dvh;max-height:none;background:#fff;color:#182026}
 dialog::backdrop{background:#0b1a1780}
