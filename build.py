@@ -2,10 +2,10 @@ import sys
 def page(title,desc,body,css,noindex=False):
     return f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title}</title><meta name="description" content="{desc}">{'<meta name="robots" content="noindex">' if noindex else f'<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="https://safehouse21.github.io/img/redsand.jpg"><meta property="og:url" content="https://safehouse21.github.io/">'}
+<title>{title}</title><meta name="description" content="{desc}">{'<meta name="robots" content="noindex">' if noindex else f'<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="https://safehousestory.com/img/redsand.jpg"><meta property="og:url" content="https://safehousestory.com/">'}
 <link rel="icon" href="/icon.svg?v=3" type="image/svg+xml"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">{css}</head><body>
-<script src="/header.js?v=14"></script>
+<script src="/header.js?v=15"></script>
 <main>{body}</main>
 </body></html>'''
 SOON=' <small class="soon">Coming soon</small>'
@@ -23,5 +23,5 @@ open('index.html','w').write(page('STUDIO SAFEHOUSE','게임, 앱, 영상을 만
 about="""<figure class="ab"><img src="/img/about-dawn.jpg" width="1536" height="864" alt="바닷가 언덕, 문이 열린 집을 나선 사람이 떠오르는 해를 바라본다. 문에서 날아 나온 종이가 하얀 새가 되어 날아간다"></figure><div class="abt"><h1 class="big">마음을 움직이는 이야기가 사람을 움직입니다.</h1><p class="eng" lang="en">Stories that move the heart move people.</p><p>그 감동은 오늘을 살아갈 힘이 됩니다. 우리는 그 힘을 믿고 드라마와 게임, 앱을 만듭니다.</p><p class="eng" lang="en">Being moved gives us strength for the day. We believe in that strength, and it is why we make dramas, games and apps.</p><p>문의와 제안은 인스타그램 DM으로 보내 주세요.</p><p class="eng" lang="en">For inquiries, send us a DM on Instagram.</p><a class="ig" href="https://www.instagram.com/studio.safehouse" target="_blank" rel="noopener"><i class="igi" aria-hidden="true"></i>인스타그램으로 연락하기 <small lang="en">Contact us</small></a></div>"""
 import os
 os.makedirs('about',exist_ok=True)
-open('about/index.html','w').write(page('스튜디오 소개 | STUDIO SAFEHOUSE','드라마와 게임, 앱을 만드는 STUDIO SAFEHOUSE를 소개합니다',about,'<link rel="stylesheet" href="/site.css?v=21">').replace('/img/redsand.jpg','/img/about-dawn.jpg').replace('content="https://safehouse21.github.io/"','content="https://safehouse21.github.io/about/"'))
+open('about/index.html','w').write(page('스튜디오 소개 | STUDIO SAFEHOUSE','드라마와 게임, 앱을 만드는 STUDIO SAFEHOUSE를 소개합니다',about,'<link rel="stylesheet" href="/site.css?v=21">').replace('/img/redsand.jpg','/img/about-dawn.jpg').replace('content="https://safehousestory.com/"','content="https://safehousestory.com/about/"'))
 if len(sys.argv)>1: exec(open(sys.argv[1]).read())

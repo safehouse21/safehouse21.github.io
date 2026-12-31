@@ -18,4 +18,4 @@ document.currentScript.insertAdjacentHTML('afterend', `
 if (!location.pathname.startsWith('/admin')) document.addEventListener('DOMContentLoaded', () => document.body.insertAdjacentHTML('beforeend', `
 <footer class="ft"><span>© 2027 STUDIO SAFEHOUSE</span><nav aria-label="하단 메뉴"><a href="/about/">스튜디오 소개</a><a href="https://www.instagram.com/studio.safehouse" target="_blank" rel="noopener">Instagram @studio.safehouse</a></nav></footer>`));
 // 방문 통계
-document.head.append(Object.assign(document.createElement('script'), { src: '/count.js' }));
+document.head.append(Object.assign(document.createElement('script'), { src: '/count.js?v=2' }));

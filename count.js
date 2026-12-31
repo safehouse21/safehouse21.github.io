@@ -2,7 +2,7 @@
 // 방문 통계(/admin/). 주소, 들어온 곳, 화면 언어, 머문 시간, 누른 바깥 링크만 보내고 쿠키는 쓰지 않는다.
 // 관리자 화면과, 거기서 '이 기기는 세지 않기'를 켠 기기는 세지 않는다.
 {
-  let off = location.hostname !== 'safehouse21.github.io' || location.pathname.startsWith('/admin');
+  let off = !['safehousestory.com', 'safehouse21.github.io'].includes(location.hostname) || location.pathname.startsWith('/admin');
   try { off = off || localStorage.getItem('safehouse-nocount') === '1'; } catch (e) {}
   if (!off) try {
     // 페이지를 떠나는 순간에도 보내지도록 sendBeacon을 먼저 쓴다
