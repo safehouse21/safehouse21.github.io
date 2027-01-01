@@ -6,7 +6,7 @@ def page(title,desc,body,css,noindex=False):
 <title>{title}</title><meta name="description" content="{desc}">{'<meta name="robots" content="noindex">' if noindex else f'<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="https://safehousestory.com/img/redsand.jpg"><meta property="og:url" content="https://safehousestory.com/">'}
 <link rel="icon" href="/icon.svg?v=3" type="image/svg+xml"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">{css}</head><body>
-<script src="/header.js?v=16"></script>
+<script src="/header.js?v=17"></script>
 <main>{body}</main>
 </body></html>'''
 SOON={'love':' <small class="soon">In Progress</small>','taiwan':' <small class="soon wait">Queued</small>','three':' <small class="soon wait">Queued</small>'}
