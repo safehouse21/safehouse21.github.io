@@ -77,3 +77,6 @@ main .e1{height:clamp(200px,34vw,400px);margin-bottom:8px}@media(min-width:700px
 /* 영상 카드 세 개의 셋째 줄(설명)은 80% 크기로 */
 .love p:not(.en),.three p:not(.en),.taiwan p:not(.en){font-size:12px}
 @media(min-width:700px){.g .love p:not(.en),.g .three p:not(.en),.g .taiwan p:not(.en){font-size:clamp(12.8px,1.52vw,16px)}}
+/* 버림받은 남자 셋: 제목이 얼굴을 가리지 않게. 휴대폰은 그림 위, 글 아래. 넓은 화면은 그림을 오른쪽으로 */
+@media(max-width:699px){.three{height:auto}.three .pic{position:relative;inset:auto;height:158px}.three .pic img{transform:none;object-position:50% 24%}.three .pic::after{background:linear-gradient(#0a1c2000 62%,#0a1c20)}.three .tx{height:auto;width:auto;max-width:none;padding:6px 18px 18px}}
+@media(min-width:700px){.g .three .pic img{position:absolute;left:auto;right:0;top:0;width:64%;object-position:50% 25%}.three .pic::after{background:linear-gradient(90deg,#0a1c20 36%,#0a1c2000 54%)}}
