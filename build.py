@@ -9,7 +9,7 @@ def page(title,desc,body,css,noindex=False):
 <script src="/header.js?v=16"></script>
 <main>{body}</main>
 </body></html>'''
-SOON={'love':' <small class="soon">In Progress</small>','taiwan':' <small class="soon">Queued</small>','three':' <small class="soon">Queued</small>'}
+SOON={'love':' <small class="soon">In Progress</small>','taiwan':' <small class="soon wait">Queued</small>','three':' <small class="soon wait">Queued</small>'}
 BETA=' <small class="soon beta">BETA</small>'
 # 한글 제목 밑에 작게 붙는 영어 제목(포스터 표기와 같게)
 EN={'love':'All’s Fair in Love?','taiwan':'Taiwan: A Name Across the Sea','three':'I Took In Three Abandoned Men'}
@@ -18,11 +18,11 @@ def card(k,dark,n,p,l):
     return f'<section class="c {k}{" dark" if dark else ""}"><div class="pic"><img src="img/{k}.jpg" alt=""></div><div class="tx"><h2>{n}{SOON[k] if k in SOON else BETA if k in ("redsand","normandy") else ""}</h2>{f"""<p class="en" lang="en">{EN[k]}</p>""" if k in EN else ""}<p>{p}</p><div class="l">{a}</div></div></section>'
 # 지금은 첫 페이지에서 뺐다. 다시 넣으려면 home의 '</div>' 앞에 +BOOKS
 BOOKS='<section class="c books"><div class="pic"><img src="img/book-all.jpg" alt=""><img src="img/book-battle.jpg" alt=""><img src="img/book-love.jpg" alt=""></div><div class="tx"><h2>Safehouse Books</h2><p>책, 노르망디 이야기 세 권</p><div class="l"><a href="https://books.recordish.com/?v=4" aria-label="Safehouse Books 책 읽기">책 읽기</a></div></div></section>'
-home='<div class="g">'+card('love',1,'사랑에 반칙이 있나요?','영상, 36초 드라마',[('회차 보기','/love/')])+card('taiwan',1,'타이완','영상, 바다를 건너는 이름',[('회차 보기','/taiwan/')])+card('three',1,'버림받은 남자 셋, 제가 거뒀습니다','영상, 로맨스 판타지',[('회차 보기','/three/')])+card('redsand',1,'Red Sand','게임, 화성에 혼자 남은 20일',[('게임 시작','https://redsand.recordish.com/')])+card('normandy',1,'Normandy D-Day','게임, 1944년 노르망디 상륙작전',[('게임 시작','https://normandy.recordish.com/')])+card('rec',0,'Recordish 메모중독','앱, 나만 보거나 공개하는 메모',[('웹에서 열기','https://recordish.com/')])+card('princess',1,'Talk with Princess','앱, 공주와 나누는 대화',[('대화하기','https://princess.recordish.com/')])+'</div>'
-open('index.html','w').write(page('STUDIO SAFEHOUSE','게임, 앱, 영상을 만드는 STUDIO SAFEHOUSE',home,'<link rel="stylesheet" href="/site.css?v=22">'))
+home='<div class="g">'+card('love',1,'사랑에 반칙이 있나요?','영상, 36초 드라마',[('회차 보기','/love/')])+card('three',1,'버림받은 남자 셋, 제가 거뒀습니다','영상, 로맨스 판타지',[('회차 보기','/three/')])+card('taiwan',1,'타이완','영상, 바다를 건너는 이름',[('회차 보기','/taiwan/')])+card('redsand',1,'Red Sand','게임, 화성에 혼자 남은 20일',[('게임 시작','https://redsand.recordish.com/')])+card('normandy',1,'Normandy D-Day','게임, 1944년 노르망디 상륙작전',[('게임 시작','https://normandy.recordish.com/')])+card('rec',0,'Recordish 메모중독','앱, 나만 보거나 공개하는 메모',[('웹에서 열기','https://recordish.com/')])+card('princess',1,'Talk with Princess','앱, 공주와 나누는 대화',[('대화하기','https://princess.recordish.com/')])+'</div>'
+open('index.html','w').write(page('STUDIO SAFEHOUSE','게임, 앱, 영상을 만드는 STUDIO SAFEHOUSE',home,'<link rel="stylesheet" href="/site.css?v=23">'))
 # 스튜디오 소개
 about="""<figure class="ab"><img src="/img/about-dawn.jpg" width="1536" height="864" alt="바닷가 언덕, 문이 열린 집을 나선 사람이 떠오르는 해를 바라본다. 문에서 날아 나온 종이가 하얀 새가 되어 날아간다"></figure><div class="abt"><h1 class="big">마음을 움직이는 이야기가 사람을 움직입니다.</h1><p class="eng" lang="en">Stories that move the heart move people.</p><p>그 감동은 오늘을 살아갈 힘이 됩니다. 우리는 그 힘을 믿고 드라마와 게임, 앱을 만듭니다.</p><p class="eng" lang="en">Being moved gives us strength for the day. We believe in that strength, and it is why we make dramas, games and apps.</p><p>문의와 제안은 인스타그램 DM으로 보내 주세요.</p><p class="eng" lang="en">For inquiries, send us a DM on Instagram.</p><a class="ig" href="https://www.instagram.com/studio.safehouse" target="_blank" rel="noopener"><i class="igi" aria-hidden="true"></i>인스타그램으로 연락하기 <small lang="en">Contact us</small></a></div>"""
 import os
 os.makedirs('about',exist_ok=True)
-open('about/index.html','w').write(page('스튜디오 소개 | STUDIO SAFEHOUSE','드라마와 게임, 앱을 만드는 STUDIO SAFEHOUSE를 소개합니다',about,'<link rel="stylesheet" href="/site.css?v=22">').replace('/img/redsand.jpg','/img/about-dawn.jpg').replace('content="https://safehousestory.com/"','content="https://safehousestory.com/about/"'))
+open('about/index.html','w').write(page('스튜디오 소개 | STUDIO SAFEHOUSE','드라마와 게임, 앱을 만드는 STUDIO SAFEHOUSE를 소개합니다',about,'<link rel="stylesheet" href="/site.css?v=23">').replace('/img/redsand.jpg','/img/about-dawn.jpg').replace('content="https://safehousestory.com/"','content="https://safehousestory.com/about/"'))
 if len(sys.argv)>1: exec(open(sys.argv[1]).read())
