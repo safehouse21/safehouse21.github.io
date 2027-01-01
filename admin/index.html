@@ -45,7 +45,7 @@ ol{list-style:none;padding:0}
 .nc{display:flex;gap:10px;align-items:center;min-height:44px;margin-bottom:14px;cursor:pointer}.nc input{width:22px;height:22px;flex:none}
 @media(min-width:760px){.k{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr 1fr}}
 </style></head><body>
-<script src="/header.js?v=15"></script>
+<script src="/header.js?v=16"></script>
 <main>
 <h1>방문 통계</h1><p class="sub" id="s">관리자만 볼 수 있습니다.</p>
 <form id="f"><label for="p">관리자 암호</label><input id="p" type="password" autocomplete="current-password" autocapitalize="none" required><button id="b">열기</button></form>
@@ -80,7 +80,7 @@ ol{list-style:none;padding:0}
 <script>
 // 수치는 stats.recordish.com 에서 암호로 불러온다. 이 파일에는 암호도 수치도 없다.
 const K='safehouse-admin',NC='safehouse-nocount',$=i=>document.getElementById(i),n=x=>x.toLocaleString('ko-KR');
-const NAME={'/':'첫 화면','/love/':'사랑에 반칙이 있나요? 회차 목록','/love/1/':'사랑에 반칙이 있나요? 1회','/love/cast/':'사랑에 반칙이 있나요? 캐릭터 소개'};
+const NAME={'/':'첫 화면','/love/':'사랑에 반칙이 있나요? 회차 목록','/love/1/':'사랑에 반칙이 있나요? 1회','/love/cast/':'사랑에 반칙이 있나요? 캐릭터 소개','/three/':'버림받은 남자 셋 회차 목록','/three/cast/':'버림받은 남자 셋 캐릭터 소개'};
 const LINK={'redsand.recordish.com':'Red Sand','normandy.recordish.com':'Normandy D-Day','recordish.com':'Recordish 메모중독','princess.recordish.com':'Talk with Princess','books.recordish.com':'Safehouse Books'};
 const PER=[[1,'오늘'],[7,'7일'],[30,'30일'],[90,'90일'],[365,'1년']],WD='일월화수목금토';
 const intl=(type,c)=>{try{return new Intl.DisplayNames('ko',{type}).of(c)||c}catch(e){return c}};
